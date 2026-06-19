@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomLinkMaker - Create Custom Links for Free</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🔗 CustomLinkMaker</h1>
+                <p>Create custom short links for free</p>
+            </div>
+            <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">🌙</button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Create Link Section -->
+            <section class="create-section">
+                <h2>Create a Custom Link</h2>
+                <form id="linkForm" class="link-form">
+                    <div class="form-group">
+                        <label for="originalUrl">Enter URL:</label>
+                        <input 
+                            type="url" 
+                            id="originalUrl" 
+                            placeholder="https://example.com/very/long/url" 
+                            required
+                        >
+                        <small class="help-text">Paste the long URL you want to shorten</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customSlug">Custom Name/Slug:</label>
+                        <div class="slug-input-wrapper">
+                            <span class="base-url" id="baseUrl">customlinkmaker.github.io/</span>
+                            <input 
+                                type="text" 
+                                id="customSlug" 
+                                placeholder="my-awesome-link" 
+                                required
+                            >
+                        </div>
+                        <small class="help-text">Use only letters, numbers, hyphens, and underscores</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description (optional):</label>
+                        <input 
+                            type="text" 
+                            id="description" 
+                            placeholder="What is this link for?"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Create Link</button>
+                </form>
+            </section>
+
+            <!-- Links Display Section -->
+            <section class="links-section">
+                <div class="section-header">
+                    <h2>Your Custom Links</h2>
+                    <button id="clearAllBtn" class="btn btn-danger-small" style="display: none;">Clear All</button>
+                </div>
+
+                <div id="linksContainer" class="links-container">
+                    <div class="empty-state">
+                        <p>📭 No custom links yet</p>
+                        <p>Create your first link above to get started!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ | Host on GitHub Pages for free</p>
+            <a href="https://github.com" target="_blank">View on GitHub</a>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
